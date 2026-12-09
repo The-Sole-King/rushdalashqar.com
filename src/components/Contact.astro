@@ -26,7 +26,7 @@ import BrandIcon from './BrandIcon.astro';
           <li><a href={profile.links.linkedin} target="_blank" rel="noopener" class="contact-tile"><BrandIcon name="linkedin" /> LinkedIn <ArrowUpRight size={14} class="ml-auto text-faint" aria-hidden="true" /></a></li>
           <li><a href={profile.links.github} target="_blank" rel="noopener" class="contact-tile"><BrandIcon name="github" /> GitHub <ArrowUpRight size={14} class="ml-auto text-faint" aria-hidden="true" /></a></li>
           <li><a href={`tel:${profile.phone}`} class="contact-tile"><Phone size={18} aria-hidden="true" /> Call</a></li>
-          <li><a href="/rushd-alashqar.vcf" download class="contact-tile"><UserPlus size={18} aria-hidden="true" /> Save contact</a></li>
+          <li><a href="/rushd-alashqar.vcf" type="text/vcard" class="contact-tile"><UserPlus size={18} aria-hidden="true" /> Save contact</a></li>
           <li class="col-span-2"><a href="/resume" class="contact-tile"><FileText size={18} aria-hidden="true" /> View résumé <ArrowUpRight size={14} class="ml-auto text-faint" aria-hidden="true" /></a></li>
         </ul>
       </div>

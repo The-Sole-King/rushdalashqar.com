@@ -24,8 +24,8 @@ export const experience: ExperienceItem[] = [
     tech: ['Django', 'GitLab', 'Linux'],
   },
   {
-    role: 'Developer, Cybersecurity Developer Team',
-    org: 'Western University',
+    role: 'Developer',
+    org: 'Western CyberSociety',
     start: '2026',
     end: 'Present',
     kind: 'Team',
