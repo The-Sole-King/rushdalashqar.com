@@ -1,0 +1,20 @@
+---
+import { profile } from '../data/profile';
+import Logo from './Logo.astro';
+import BrandIcon from './BrandIcon.astro';
+import { Mail } from '@lucide/astro';
+const year = new Date().getFullYear();
+---
+<footer class="border-t border-line">
+  <div class="container-page flex flex-col gap-6 py-10 sm:flex-row sm:items-center sm:justify-between">
+    <div class="flex items-center gap-4">
+      <Logo class="text-sm" />
+      <p class="text-sm text-faint">© {year} {profile.fullName}. Built with Astro · Hosted on GitHub Pages.</p>
+    </div>
+    <div class="flex items-center gap-1">
+      <a href={profile.links.github} class="btn-ghost size-9 !p-0" target="_blank" rel="noopener" aria-label="GitHub"><BrandIcon name="github" size={17} /></a>
+      <a href={profile.links.linkedin} class="btn-ghost size-9 !p-0" target="_blank" rel="noopener" aria-label="LinkedIn"><BrandIcon name="linkedin" size={17} /></a>
+      <a href={`mailto:${profile.email}`} class="btn-ghost size-9 !p-0" aria-label="Email"><Mail size={17} aria-hidden="true" /></a>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,110 @@
+/**
+ * Projects. Add a new one by copying an object and editing it.
+ * Order here = order on the site. `featured` projects get a larger card.
+ */
+export interface Project {
+  slug: string;
+  title: string;
+  subtitle: string;
+  date: string;
+  summary: string;
+  /** What you personally did. */
+  contributions: string[];
+  /** Technologies — also used for the filter buttons. */
+  tech: string[];
+  /** Short label for the category chip. */
+  category: 'AI' | 'Autonomous Systems' | 'Embedded' | 'Web' | 'Teaching';
+  team?: string;
+  repo?: string;
+  demo?: string;
+  /** Optional screenshot in /public/images/projects/ */
+  image?: string;
+  note?: string;
+  featured?: boolean;
+}
+
+export const projects: Project[] = [
+  {
+    slug: 'atlas',
+    title: 'ATLAS',
+    subtitle: 'AI job search & matching agent',
+    date: 'Jan 2026',
+    category: 'AI',
+    featured: true,
+    summary:
+      'An AI agent that collects Canadian internship postings, stores them cleanly, and uses a language model to rank how well each posting fits a candidate profile.',
+    contributions: [
+      'Built the agent in Python, using Selenium to collect internship postings from job sites.',
+      'Stored postings in a database with validation checks that skip duplicate records.',
+      'Used the OpenAI API to match postings to a candidate profile.',
+      'Limited the agent’s actions so it cannot repeat operations.',
+    ],
+    tech: ['Python', 'Selenium', 'OpenAI API'],
+  },
+  {
+    slug: 'weap',
+    title: 'WEAP',
+    subtitle: 'Western Engineering Autopilot Project',
+    date: 'Sep 2025 – Apr 2026',
+    category: 'Autonomous Systems',
+    featured: true,
+    team: 'Planning & Control team',
+    summary:
+      'Student autonomous-vehicle team. On Planning & Control I worked on how the car decides its speed and steering — slowing down for curves and tracking its planned path.',
+    contributions: [
+      'Programmed curvature-based speed calculations that decide how much the vehicle slows when turning.',
+      'Built PID steering and speed controllers in C++ and Python, connected to the rest of the stack through ROS 2.',
+      'Adapted the code to QNX mid-project.',
+      'Validated the controllers in simulation while the physical vehicle was not yet ready.',
+    ],
+    tech: ['C++', 'Python', 'ROS 2', 'QNX', 'Linux'],
+    note: 'Tested in simulation.',
+  },
+  {
+    slug: 'security-monitor',
+    title: 'Security Monitoring System',
+    subtitle: 'Multithreaded Raspberry Pi security device',
+    date: 'Jan 2026 – Apr 2026',
+    category: 'Embedded',
+    featured: true,
+    team: 'University team project',
+    summary:
+      'A Raspberry Pi security device in a bear-shaped enclosure with a camera and speaker. It detects motion, captures snapshots and raises real-time alerts.',
+    contributions: [
+      'Programmed the sensors, alarms and notifications in multithreaded C++.',
+      'Used OpenCV motion detection to capture snapshots and trigger real-time alerts.',
+      'Built the project with CMake on Linux and validated components with GTest unit tests.',
+    ],
+    tech: ['C++', 'OpenCV', 'Raspberry Pi', 'Linux', 'CMake', 'GTest'],
+  },
+  {
+    slug: 'teaching-tools',
+    title: 'CS1 Teaching Tools',
+    subtitle: 'With Prof. Daniel Servos',
+    date: 'Sep 2026 – Present',
+    category: 'Teaching',
+    team: '5-person team',
+    summary:
+      'Infrastructure and interactive tools for Western’s first-year Computer Science course.',
+    contributions: [
+      'Requested a virtual machine (4 cores, 8 GB RAM) through Western Science Technology Services.',
+      'Setting up the VM on Linux to host the CS1 Django course website from its GitLab repository.',
+      'Building interactive PowerPoint teaching tools for use in Western classrooms.',
+    ],
+    tech: ['Django', 'GitLab', 'Linux'],
+  },
+  {
+    slug: 'restaurant-ordering',
+    title: 'Restaurant Ordering System',
+    subtitle: 'Database-driven web application',
+    date: 'University project',
+    category: 'Web',
+    summary:
+      'A database-backed web app for browsing a menu and placing restaurant orders, built around a relational schema.',
+    contributions: [
+      'Designed the MySQL database for the ordering workflow.',
+      'Built the ordering pages with PHP, HTML and CSS.',
+    ],
+    tech: ['MySQL', 'PHP', 'HTML/CSS'],
+  },
+];

@@ -1,0 +1,61 @@
+---
+import { ChevronDown, ExternalLink, Bot, Car, Cpu, Globe, GraduationCap } from '@lucide/astro';
+import type { Project } from '../data/projects';
+import BrandIcon from './BrandIcon.astro';
+
+interface Props { project: Project }
+const { project: p } = Astro.props;
+
+const icons = { AI: Bot, 'Autonomous Systems': Car, Embedded: Cpu, Web: Globe, Teaching: GraduationCap };
+const CategoryIcon = icons[p.category];
+---
+<article
+  class="project-card reveal card group relative flex flex-col overflow-hidden p-6 transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-line-strong sm:p-7"
+  data-category={p.category}
+  aria-labelledby={`project-${p.slug}`}
+>
+  <div class="pointer-events-none absolute -top-24 -right-24 size-48 rounded-full opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-100" style="background: var(--accent-soft)" aria-hidden="true"></div>
+
+  <div class="mb-5 flex items-start justify-between gap-4">
+    <span class="inline-flex size-10 items-center justify-center rounded-xl border border-line bg-surface-2 text-accent">
+      <CategoryIcon size={19} aria-hidden="true" />
+    </span>
+    <span class="font-mono text-xs text-faint">{p.date}</span>
+  </div>
+
+  <p class="eyebrow !text-[10.5px] !tracking-[0.14em]">{p.category}</p>
+  <h3 id={`project-${p.slug}`} class="mt-1.5 text-xl font-semibold tracking-tight">{p.title}</h3>
+  <p class="text-sm text-muted">{p.subtitle}</p>
+  <p class="mt-4 text-[15px] leading-relaxed text-muted text-pretty">{p.summary}</p>
+
+  <ul class="mt-5 flex flex-wrap gap-1.5" aria-label="Technologies">
+    {p.tech.map((t) => <li class="chip">{t}</li>)}
+  </ul>
+
+  <details class="project-details mt-5 border-t border-line pt-4">
+    <summary class="flex cursor-pointer list-none items-center justify-between text-sm font-medium text-fg hover:text-accent [&::-webkit-details-marker]:hidden">
+      What I did
+      <ChevronDown size={16} class="chev transition-transform duration-300" aria-hidden="true" />
+    </summary>
+    <div class="pt-4">
+      {p.team && <p class="mb-3 font-mono text-xs text-faint">{p.team}</p>}
+      <ul class="space-y-2.5">
+        {p.contributions.map((c) => (
+          <li class="relative pl-5 text-sm leading-relaxed text-muted before:absolute before:top-[0.6em] before:left-0 before:h-px before:w-2.5 before:bg-accent">{c}</li>
+        ))}
+      </ul>
+      {p.note && <p class="mt-4 text-xs text-faint italic">{p.note}</p>}
+    </div>
+  </details>
+
+  {(p.repo || p.demo) && (
+    <div class="mt-5 flex gap-2">
+      {p.repo && <a href={p.repo} target="_blank" rel="noopener" class="btn-secondary !py-1.5 !text-xs"><BrandIcon name="github" size={14} /> Code</a>}
+      {p.demo && <a href={p.demo} target="_blank" rel="noopener" class="btn-secondary !py-1.5 !text-xs"><ExternalLink size={14} aria-hidden="true" /> Demo</a>}
+    </div>
+  )}
+</article>
+
+<style>
+  .project-details[open] .chev { transform: rotate(180deg); }
+</style>

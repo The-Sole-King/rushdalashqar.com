@@ -1,0 +1,51 @@
+---
+import { Mail, Phone, Copy, UserPlus, FileText, ArrowUpRight } from '@lucide/astro';
+import { profile } from '../data/profile';
+import BrandIcon from './BrandIcon.astro';
+---
+<section id="contact" class="border-t border-line py-20 sm:py-28" aria-labelledby="contact-title">
+  <div class="container-page">
+    <div class="reveal card relative overflow-hidden px-6 py-12 sm:px-12 sm:py-16">
+      <div class="bg-grid pointer-events-none absolute inset-0 opacity-70" aria-hidden="true"></div>
+      <div class="relative grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:items-end">
+        <div>
+          <p class="eyebrow mb-3"><span class="text-faint">06</span> // Contact</p>
+          <h2 id="contact-title" class="text-3xl font-semibold tracking-tight text-balance sm:text-5xl">Let’s build something together.</h2>
+          <p class="mt-5 max-w-lg text-muted text-pretty sm:text-lg">
+            Hiring for an internship, working on something interesting, or just want to talk shop? My inbox is open.
+          </p>
+          <div class="mt-8 flex flex-wrap items-center gap-3">
+            <a href={`mailto:${profile.email}`} class="btn-primary"><Mail size={16} aria-hidden="true" /> {profile.email}</a>
+            <button type="button" class="btn-secondary" data-copy={profile.email} aria-label="Copy email address">
+              <Copy size={15} aria-hidden="true" /> <span data-copy-label>Copy email</span>
+            </button>
+          </div>
+        </div>
+
+        <ul class="grid grid-cols-2 gap-3">
+          <li><a href={profile.links.linkedin} target="_blank" rel="noopener" class="contact-tile"><BrandIcon name="linkedin" /> LinkedIn <ArrowUpRight size={14} class="ml-auto text-faint" aria-hidden="true" /></a></li>
+          <li><a href={profile.links.github} target="_blank" rel="noopener" class="contact-tile"><BrandIcon name="github" /> GitHub <ArrowUpRight size={14} class="ml-auto text-faint" aria-hidden="true" /></a></li>
+          <li><a href={`tel:${profile.phone}`} class="contact-tile"><Phone size={18} aria-hidden="true" /> Call</a></li>
+          <li><a href="/rushd-alashqar.vcf" download class="contact-tile"><UserPlus size={18} aria-hidden="true" /> Save contact</a></li>
+          <li class="col-span-2"><a href="/resume" class="contact-tile"><FileText size={18} aria-hidden="true" /> View résumé <ArrowUpRight size={14} class="ml-auto text-faint" aria-hidden="true" /></a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact-tile {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.9rem 1rem;
+    border-radius: 0.85rem;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .contact-tile:hover { border-color: var(--accent); color: var(--accent); }
+</style>

@@ -1,0 +1,47 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import { education } from '../data/education';
+import { spokenLanguages } from '../data/skills';
+import { profile } from '../data/profile';
+
+const facts = [
+  { label: 'Studying', value: `${education.degree}, ${education.minor}` },
+  { label: 'School', value: `${education.school} · ${education.graduation}` },
+  { label: 'Focus', value: 'Autonomous systems, AI agents, embedded software' },
+  { label: 'Languages', value: spokenLanguages.join(', ') },
+  { label: 'Based in', value: profile.location },
+];
+---
+<section id="about" class="py-20 sm:py-28" aria-labelledby="about-title">
+  <div class="container-page">
+    <SectionHeading id="about" index="01" eyebrow="About" title="Software that has to work outside the terminal." />
+    <div class="grid gap-12 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
+      <div class="reveal space-y-5 text-[17px] leading-[1.75] text-muted text-pretty">
+        <p>
+          I’m a fourth-year <span class="text-fg">Computer Science</span> student at Western University, minoring in
+          Software Engineering. I’m most interested in software that runs somewhere real — code that steers a car,
+          watches a room, or makes decisions on its own.
+        </p>
+        <p>
+          On the <span class="text-fg">Western Engineering Autopilot Project</span> I wrote speed and steering
+          controllers for our autonomous vehicle in C++ and Python on ROS 2, then ported them to QNX. I’ve also built a
+          multithreaded security device on a Raspberry Pi, an AI agent that searches for internships, and spent over a
+          year at Outlier reviewing, debugging and rewriting AI-generated code.
+        </p>
+        <p>
+          Right now I’m helping build teaching tools for Western’s first-year CS course and contributing to the
+          Cybersecurity Developer Team. I’m looking for <span class="text-fg">software engineering internships</span>{' '}
+          where I can work on real systems with a team that cares about getting them right.
+        </p>
+      </div>
+      <dl class="reveal card divide-y divide-line self-start">
+        {facts.map((f) => (
+          <div class="grid grid-cols-[6.5rem_1fr] gap-4 px-5 py-4">
+            <dt class="font-mono text-xs leading-6 text-faint uppercase tracking-wider">{f.label}</dt>
+            <dd class="text-sm leading-6 text-fg">{f.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,21 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import { skillGroups } from '../data/skills';
+---
+<section id="skills" class="border-t border-line py-20 sm:py-28" aria-labelledby="skills-title">
+  <div class="container-page">
+    <SectionHeading id="skills" index="04" eyebrow="Skills" title="The toolbox." intro="Grouped by what they’re for. Everything here has been used in a project or job above." />
+    <div class="grid gap-5 sm:grid-cols-2">
+      {skillGroups.map((g) => (
+        <div class="reveal card p-6">
+          <h3 class="mb-4 font-mono text-xs tracking-wider text-faint uppercase">{g.name}</h3>
+          <ul class="flex flex-wrap gap-2">
+            {g.items.map((s) => (
+              <li class="rounded-lg border border-line bg-surface-2 px-3 py-1.5 text-sm text-fg transition-colors hover:border-accent hover:text-accent">{s}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

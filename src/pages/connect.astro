@@ -1,0 +1,86 @@
+---
+/**
+ * NFC / QR landing page — the URL printed on the business card.
+ * KEEP THIS URL WORKING FOREVER: rushdalashqar.com/connect
+ */
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+import BrandIcon from '../components/BrandIcon.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
+import { Mail, Phone, UserPlus, FileText, Download, ArrowRight, Copy } from '@lucide/astro';
+import { profile } from '../data/profile';
+---
+<Base title="Connect" path="/connect" description={`Contact ${profile.fullName} — ${profile.title}. Save contact, view résumé, LinkedIn and GitHub.`}>
+  <main id="main" class="relative mx-auto flex min-h-dvh w-full max-w-md flex-col px-5 pt-[max(1.25rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+    <div class="bg-grid pointer-events-none fixed inset-0 -z-10" aria-hidden="true"></div>
+    <div class="pointer-events-none fixed -top-48 left-1/2 -z-10 h-96 w-[600px] -translate-x-1/2 rounded-full blur-3xl" style="background: radial-gradient(closest-side, var(--accent-soft), transparent)" aria-hidden="true"></div>
+
+    <header class="flex items-center justify-between">
+      <a href="/" aria-label="Full portfolio"><Logo class="text-sm" /></a>
+      <ThemeToggle />
+    </header>
+
+    <section class="animate-fade-up mt-4 text-center" aria-labelledby="card-name">
+      {profile.photo ? (
+        <img src={profile.photo} alt={`Portrait of ${profile.fullName}`} width="104" height="104" class="mx-auto size-20 rounded-full border border-line object-cover" />
+      ) : (
+        <div class="mx-auto flex size-18 items-center justify-center rounded-full border border-line bg-surface font-mono text-lg font-semibold tracking-tight" aria-hidden="true">
+          <span class="text-accent">&lt;</span>RA<span class="text-accent">/&gt;</span>
+        </div>
+      )}
+      <h1 id="card-name" class="mt-4 text-[28px] leading-tight font-semibold tracking-tight">{profile.fullName}</h1>
+      <p class="mt-1 text-[15px] text-muted">{profile.title} · CS @ Western University</p>
+      {profile.openToWork && (
+        <p class="mt-3 inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-xs text-muted">
+          <span class="size-1.5 rounded-full bg-accent"></span>{profile.availability}
+        </p>
+      )}
+      <p class="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-muted text-pretty">{profile.cardBio}</p>
+    </section>
+
+    <a href="/rushd-alashqar.vcf" download class="btn-primary animate-fade-up mt-5 !py-3.5 !text-base" style="animation-delay:80ms">
+      <UserPlus size={18} aria-hidden="true" /> Save contact
+    </a>
+
+    <ul class="animate-fade-up mt-3 grid grid-cols-2 gap-3" style="animation-delay:140ms">
+      <li><a href={profile.links.linkedin} target="_blank" rel="noopener" class="tile"><BrandIcon name="linkedin" size={20} /><span>LinkedIn</span></a></li>
+      <li><a href={profile.links.github} target="_blank" rel="noopener" class="tile"><BrandIcon name="github" size={20} /><span>GitHub</span></a></li>
+      <li><a href={`mailto:${profile.email}`} class="tile"><Mail size={20} aria-hidden="true" /><span>Email</span></a></li>
+      <li><a href={`tel:${profile.phone}`} class="tile"><Phone size={20} aria-hidden="true" /><span>Call</span></a></li>
+      <li><a href={profile.resumePath} target="_blank" rel="noopener" class="tile"><FileText size={20} aria-hidden="true" /><span>Résumé</span></a></li>
+      <li><a href={profile.resumePath} download={profile.resumeDownloadName} class="tile"><Download size={20} aria-hidden="true" /><span>Download PDF</span></a></li>
+    </ul>
+
+    <button type="button" data-copy={profile.email} class="animate-fade-up mt-3 flex items-center justify-center gap-2 rounded-xl py-2 text-sm text-faint hover:text-fg" style="animation-delay:180ms">
+      <Copy size={14} aria-hidden="true" /> <span data-copy-label>{profile.email}</span>
+    </button>
+
+    <div class="min-h-6 flex-1" aria-hidden="true"></div>
+    <a href="/" class="animate-fade-up group flex items-center justify-between rounded-2xl border border-line bg-surface p-5 transition-colors hover:border-accent" style="animation-delay:220ms">
+      <span>
+        <span class="block font-medium">Explore my full portfolio</span>
+        <span class="block text-sm text-muted">Projects, experience & skills</span>
+      </span>
+      <ArrowRight size={20} class="text-accent transition-transform group-hover:translate-x-1" aria-hidden="true" />
+    </a>
+  </main>
+</Base>
+
+<style>
+  .tile {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    height: 100%;
+    padding: 0.85rem 0.95rem;
+    border-radius: 1rem;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    font-size: 0.925rem;
+    font-weight: 500;
+    transition: border-color 0.2s, color 0.2s, transform 0.15s;
+  }
+  .tile :global(svg) { color: var(--accent); }
+  .tile:hover { border-color: var(--accent); }
+  .tile:active { transform: scale(0.98); }
+</style>

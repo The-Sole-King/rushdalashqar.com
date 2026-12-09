@@ -1,0 +1,17 @@
+---
+/** The <RA /> wordmark. `size` scales it; `animated` adds a blinking cursor on hover. */
+interface Props { class?: string; animated?: boolean }
+const { class: className = '', animated = false } = Astro.props;
+---
+<span class:list={['logo inline-flex items-baseline font-mono font-semibold tracking-tight', animated && 'logo-animated', className]} aria-label="RA">
+  <span class="text-accent" aria-hidden="true">&lt;</span><span aria-hidden="true">RA</span><span class="text-accent" aria-hidden="true">&nbsp;/&gt;</span>
+</span>
+<style>
+  .logo-animated > span:first-child,
+  .logo-animated > span:last-child {
+    transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+    display: inline-block;
+  }
+  .logo-animated:hover > span:first-child { transform: translateX(-3px); }
+  .logo-animated:hover > span:last-child { transform: translateX(3px); }
+</style>

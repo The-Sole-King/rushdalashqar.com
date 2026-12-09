@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { Download, ExternalLink } from '@lucide/astro';
+import { profile } from '../data/profile';
+---
+<Base title="Résumé" path="/resume" description={`Résumé of ${profile.fullName} — ${profile.title}.`}>
+  <Nav />
+  <main id="main" class="container-page pt-28 pb-20 sm:pt-32">
+    <div class="mb-8 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <p class="eyebrow mb-3">Résumé</p>
+        <h1 class="text-4xl font-semibold tracking-tight">{profile.fullName}</h1>
+        <p class="mt-2 text-muted">One page. Updated regularly.</p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a href={profile.resumePath} download={profile.resumeDownloadName} class="btn-primary"><Download size={16} aria-hidden="true" /> Download PDF</a>
+        <a href={profile.resumePath} target="_blank" rel="noopener" class="btn-secondary"><ExternalLink size={16} aria-hidden="true" /> Open in new tab</a>
+      </div>
+    </div>
+
+    <!-- Embedded preview on larger screens; phones get the buttons above (mobile browsers don't embed PDFs well). -->
+    <div class="card hidden overflow-hidden md:block">
+      <object data={`${profile.resumePath}#view=FitH&toolbar=0`} type="application/pdf" class="h-[1100px] w-full" aria-label="Résumé PDF preview">
+        <p class="p-8 text-muted">Your browser can’t preview PDFs. <a class="text-accent underline" href={profile.resumePath}>Open the résumé</a>.</p>
+      </object>
+    </div>
+    <p class="text-sm text-faint md:hidden">Tap “Open in new tab” to read it on your phone.</p>
+  </main>
+  <Footer />
+</Base>

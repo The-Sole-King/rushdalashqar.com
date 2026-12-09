@@ -1,0 +1,84 @@
+---
+/**
+ * Easter egg: press ` (backtick) on the homepage to open a tiny terminal.
+ * Everything it prints comes from the data files.
+ */
+import { profile } from '../data/profile';
+import { projects } from '../data/projects';
+import { skillGroups } from '../data/skills';
+
+const data = {
+  name: profile.fullName,
+  headline: profile.headline,
+  email: profile.email,
+  github: profile.links.github,
+  linkedin: profile.links.linkedin,
+  resume: profile.resumePath,
+  projects: projects.map((p) => `${p.title.padEnd(28)} ${p.tech.slice(0, 3).join(', ')}`),
+  skills: skillGroups.map((g) => `${g.name}: ${g.items.slice(0, 6).join(', ')}`),
+};
+---
+<dialog id="terminal" class="terminal m-auto w-[min(640px,calc(100vw-2rem))] rounded-2xl border border-line-strong bg-elevated p-0 text-fg shadow-2xl backdrop:bg-black/50 backdrop:backdrop-blur-sm" aria-label="Terminal">
+  <div class="flex items-center justify-between border-b border-line px-4 py-2.5">
+    <span class="font-mono text-xs text-faint">rushd@portfolio: ~</span>
+    <button type="button" class="term-close font-mono text-xs text-faint hover:text-fg" aria-label="Close terminal">esc</button>
+  </div>
+  <div class="term-body h-[min(360px,60vh)] overflow-y-auto px-4 py-3 font-mono text-[13px] leading-relaxed">
+    <div class="term-out whitespace-pre-wrap"></div>
+    <form class="term-form flex items-center gap-2">
+      <label for="term-input" class="text-accent">❯</label>
+      <input id="term-input" class="term-input flex-1 bg-transparent outline-none caret-[var(--accent)]" autocomplete="off" autocapitalize="off" spellcheck="false" />
+    </form>
+  </div>
+</dialog>
+
+<script is:inline define:vars={{ data }}>
+  const dialog = document.getElementById('terminal');
+  const out = dialog.querySelector('.term-out');
+  const input = dialog.querySelector('.term-input');
+  const body = dialog.querySelector('.term-body');
+  const print = (text, cls = '') => {
+    const line = document.createElement('div');
+    if (cls) line.className = cls;
+    line.textContent = text;
+    out.appendChild(line);
+    body.scrollTop = body.scrollHeight;
+  };
+  const commands = {
+    help: () => 'commands: whoami  projects  skills  contact  resume  card  clear  exit',
+    whoami: () => `${data.name}\n${data.headline}`,
+    projects: () => data.projects.join('\n'),
+    skills: () => data.skills.join('\n'),
+    contact: () => `email     ${data.email}\nlinkedin  ${data.linkedin}\ngithub    ${data.github}`,
+    resume: () => { window.open(data.resume, '_blank', 'noopener'); return 'opening résumé…'; },
+    card: () => { location.href = '/connect'; return 'opening digital card…'; },
+    clear: () => { out.textContent = ''; return null; },
+    exit: () => { dialog.close(); return null; },
+    ls: () => 'about/  projects/  experience/  skills/  contact/',
+    'sudo hire rushd': () => { location.href = `mailto:${data.email}?subject=Internship%20opportunity`; return 'permission granted. opening mail client…'; },
+  };
+  let greeted = false;
+  const open = () => {
+    if (!greeted) { print("welcome. type 'help' to get started.", 'text-faint'); greeted = true; }
+    dialog.showModal();
+    input.focus();
+  };
+  dialog.querySelector('.term-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const cmd = input.value.trim().toLowerCase();
+    input.value = '';
+    if (!cmd) return;
+    print(`❯ ${cmd}`, 'text-muted');
+    const fn = commands[cmd];
+    const result = fn ? fn() : cmd.startsWith('sudo') ? 'nice try. (hint: sudo hire rushd)' : `command not found: ${cmd}. try 'help'`;
+    if (result) print(result);
+  });
+  dialog.querySelector('.term-close').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+  document.addEventListener('keydown', (e) => {
+    const t = e.target;
+    const typing = t instanceof HTMLElement && (t.isContentEditable || /INPUT|TEXTAREA|SELECT/.test(t.tagName));
+    if (e.key === '`' && !typing && !dialog.open) { e.preventDefault(); open(); }
+  });
+  document.querySelectorAll('[data-open-terminal]').forEach((b) => b.addEventListener('click', open));
+</script>

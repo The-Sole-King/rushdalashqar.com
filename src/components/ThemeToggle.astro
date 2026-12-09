@@ -1,0 +1,18 @@
+---
+import { Sun, Moon } from '@lucide/astro';
+---
+<button type="button" class="theme-toggle btn-ghost size-9 !p-0" aria-label="Toggle light and dark theme" title="Toggle theme">
+  <Sun size={17} class="hidden dark:block" aria-hidden="true" />
+  <Moon size={17} class="block dark:hidden" aria-hidden="true" />
+</button>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.theme-toggle').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      const root = document.documentElement;
+      const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      root.dataset.theme = next;
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next === 'dark' ? '#08090b' : '#f6f7f9');
+      try { localStorage.setItem('theme', next); } catch {}
+    }),
+  );
+</script>

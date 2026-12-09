@@ -1,0 +1,56 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import ProjectCard from './ProjectCard.astro';
+import { projects } from '../data/projects';
+import { profile } from '../data/profile';
+import BrandIcon from './BrandIcon.astro';
+
+const categories = ['All', ...new Set(projects.map((p) => p.category))];
+---
+<section id="projects" class="border-t border-line py-20 sm:py-28" aria-labelledby="projects-title">
+  <div class="container-page">
+    <SectionHeading
+      id="projects"
+      index="02"
+      eyebrow="Projects"
+      title="Things I’ve built."
+      intro="From autonomous-vehicle controllers to AI agents — open a card to see exactly what I worked on."
+    />
+
+    <div class="reveal mb-8 flex flex-wrap gap-2" role="group" aria-label="Filter projects by category">
+      {categories.map((c, i) => (
+        <button type="button" class="filter-btn rounded-full border px-3.5 py-1.5 text-sm transition-colors" data-filter={c} aria-pressed={i === 0 ? 'true' : 'false'}>{c}</button>
+      ))}
+    </div>
+
+    <div class="projects-grid grid gap-5 md:grid-cols-2">
+      {projects.map((p) => <ProjectCard project={p} />)}
+    </div>
+
+    <p class="reveal mt-10 text-sm text-muted">
+      More on <a href={profile.links.github} target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-fg link-underline"><BrandIcon name="github" size={14} /> GitHub</a>.
+    </p>
+  </div>
+</section>
+
+<style>
+  .filter-btn { border-color: var(--border); color: var(--text-muted); }
+  .filter-btn:hover { color: var(--text); border-color: var(--border-strong); }
+  .filter-btn[aria-pressed='true'] { background: var(--text); color: var(--bg); border-color: var(--text); }
+</style>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
+  const cards = document.querySelectorAll<HTMLElement>('.project-card');
+  buttons.forEach((btn) =>
+    btn.addEventListener('click', () => {
+      const filter = btn.dataset.filter!;
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      cards.forEach((card) => {
+        const show = filter === 'All' || card.dataset.category === filter;
+        card.hidden = !show;
+        if (show) card.classList.add('is-visible');
+      });
+    }),
+  );
+</script>
