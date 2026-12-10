@@ -37,7 +37,11 @@ export const experience: ExperienceItem[] = [
     start: '2026',
     end: 'Present',
     kind: 'Leadership',
-    points: ['Contact companies and maintain sponsor relationships.'],
+    points: [
+      'Reach out to companies and maintain relationships with sponsors.',
+      'Secure discounts and deals for the club.',
+      'Support the rest of the team wherever needed.',
+    ],
   },
   {
     role: 'Planning & Control Team Member',
