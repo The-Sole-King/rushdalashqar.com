@@ -25,6 +25,28 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    slug: 'spoolify',
+    title: 'Spoolify',
+    subtitle: 'Mainframe job dashboard with AI assist',
+    date: '2026 – Present',
+    category: 'AI',
+    featured: true,
+    team: 'Western CyberSociety · 6-person team',
+    summary:
+      'A web dashboard for IBM z/OS batch jobs: submit JCL, watch jobs run live, read their output, chain jobs together, and get AI help when one fails.',
+    contributions: [
+      'Job submission and output: built the JCL editor with templates, the submit form, and a viewer for a job’s return code and spool files.',
+      'Login: session-based auth backed by SQLite, with bcrypt-hashed passwords, 24-hour sessions and protected write routes.',
+      'Job chains: a backend engine that runs JCL steps in order, continuing only when each step ends with CC 0004 or lower. It runs in the background, supports cancel, and records every step in job history.',
+      'Chain diagram: a live left-to-right flow of each chain’s steps, coloured by outcome, with skipped steps shown separately from waiting ones.',
+      'AI assist: “Explain this job” and “Suggest a fix”, with prompts restricted to the job’s own output and job text treated as data, not instructions. Suggested fixes open in the editor and only run when a person clicks Submit.',
+      'Guardrail tests: fed the AI deliberately hostile answers (fake “submit now” orders, destructive JCL, script injection) and proved nothing was ever written.',
+      'Testing and CI: contract tests keeping the mock and real servers’ responses identical, plus a GitHub Actions workflow on every pull request.',
+    ],
+    tech: ['React', 'Node.js', 'Express', 'SQLite', 'Claude API', 'Zowe SDK', 'Vitest'],
+    note: 'AI assist and guardrail tests are in review (open pull requests).',
+  },
+  {
     slug: 'teaching-tools',
     title: 'CS1 Teaching Tools',
     subtitle: 'With Prof. Daniel Servos',

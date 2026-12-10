@@ -2,15 +2,15 @@
 export const skillGroups: { name: string; items: string[] }[] = [
   {
     name: 'Languages',
-    items: ['Python', 'Java', 'C', 'C++', 'Go', 'SQL', 'PHP', 'HTML/CSS'],
+    items: ['Python', 'Java', 'C', 'C++', 'JavaScript', 'Go', 'SQL', 'JCL', 'PHP', 'HTML/CSS'],
   },
   {
     name: 'Frameworks & Libraries',
-    items: ['ROS 2', 'React', 'OpenCV', 'Pandas', 'NumPy', 'Polars', 'Matplotlib', 'Selenium', 'GTest'],
+    items: ['ROS 2', 'React', 'Node.js', 'Express', 'OpenCV', 'Pandas', 'NumPy', 'Polars', 'Matplotlib', 'Selenium', 'GTest', 'Vitest'],
   },
   {
     name: 'Tools & Platforms',
-    items: ['Git', 'GitHub', 'GitLab', 'Linux (Ubuntu)', 'CMake', 'MySQL', 'QNX', 'Raspberry Pi', 'OpenAI API'],
+    items: ['Git', 'GitHub', 'GitHub Actions', 'GitLab', 'Linux (Ubuntu)', 'CMake', 'MySQL', 'SQLite', 'QNX', 'Raspberry Pi', 'z/OS', 'Zowe SDK', 'OpenAI API', 'Claude API'],
   },
   {
     name: 'Concepts',
@@ -19,6 +19,9 @@ export const skillGroups: { name: string; items: string[] }[] = [
       'Data Structures & Algorithms',
       'Multithreading',
       'Unit Testing',
+      'REST APIs',
+      'Authentication',
+      'CI/CD',
       'Version Control',
       'Machine Learning',
       'AI Agents',

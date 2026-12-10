@@ -12,6 +12,21 @@ export interface ExperienceItem {
 
 export const experience: ExperienceItem[] = [
   {
+    role: 'Developer — Spoolify',
+    org: 'Western CyberSociety',
+    start: '2026',
+    end: 'Present',
+    kind: 'Team',
+    points: [
+      'Building Spoolify, a web dashboard for running and monitoring IBM z/OS mainframe batch jobs, on a 6-person team.',
+      'Built the job submission flow end to end: a JCL editor, a job output viewer, and login with hashed passwords and session cookies.',
+      'Designed a job-chaining engine that runs JCL jobs in sequence and stops at the first failure, with a live flow diagram of each chain’s progress.',
+      'Added AI assist with the Claude API (“Explain this job” and “Suggest a fix”), grounded only in the job’s own output, with tests proving the AI can never submit or cancel a job on its own.',
+      'Set up GitHub Actions CI so every pull request runs the server and web test suites.',
+    ],
+    tech: ['JavaScript', 'React', 'Node.js', 'Express', 'SQLite', 'Claude API', 'z/OS', 'GitHub Actions'],
+  },
+  {
     role: 'Developer — Teaching Tools',
     org: 'Western University · Prof. Daniel Servos',
     start: 'Sep 2026',
@@ -22,14 +37,6 @@ export const experience: ExperienceItem[] = [
       'Building interactive teaching tools with a 5-person team for use in Western classrooms.',
     ],
     tech: ['Django', 'GitLab', 'Linux'],
-  },
-  {
-    role: 'Developer',
-    org: 'Western CyberSociety',
-    start: '2026',
-    end: 'Present',
-    kind: 'Team',
-    points: ['Team member on Spoolify, an IBM-related project.'],
   },
   {
     role: 'Sponsorship Director',
