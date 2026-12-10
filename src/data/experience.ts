@@ -33,7 +33,7 @@ export const experience: ExperienceItem[] = [
   },
   {
     role: 'Sponsorship Director',
-    org: 'JCC, Western University',
+    org: 'Jordanian Cultural Club (JCC), Western University',
     start: '2026',
     end: 'Present',
     kind: 'Leadership',
